@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+  <style>
+    body { font-family: Arial; padding: 20px; background:#f7f7f7; }
+    .card { background:white; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+    .title { font-size:22px; font-weight:bold; margin-bottom:15px; }
+    .block { margin-bottom:15px; }
+    .green { color:green; font-weight:bold; }
+    .red { color:red; font-weight:bold; }
+  </style>
+</head>
+<body>
+
+<div id="content">Chargement...</div>
+
+<script>
+  grist.ready();
+
+  grist.onRecord(function(record) {
+
+    if (!record) {
+      document.getElementById("content").innerHTML = "Sélectionnez un participant";
+      return;
+    }
+
+    const evolution = record.Evolution || 0;
+    const color = evolution > 0 ? "green" : (evolution < 0 ? "red" : "");
+
+    document.getElementById("content").innerHTML = `
+      <div class="card">
+        <div class="title">${record.participant || ""}</div>
+
+        <div class="block">
+          <strong>ABC :</strong> ${record.ABC_pix || "-"}<br>
+          <strong>Diag long :</strong> ${record.Diag_long || "-"}<br>
+          <strong>Évolution :</strong> 
+          <span class="${color}">${evolution}</span>
+        </div>
+
+        <div class="block">
+          <strong>Ateliers récents :</strong><br>
+          ${record.ateliers_fait || "Aucun"}
+        </div>
+
+        <div class="block">
+          <strong>Nombre de passages :</strong> ${record.nombre_de_commission || 0}
+        </div>
+      </div>
+    `;
+  });
+</script>
+
+</body>
+</html>
